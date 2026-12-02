@@ -367,10 +367,10 @@ card. After the trial, a license is required.
 
 | Plan | Price | Per month |
 | --- | --- | --- |
-| 1 month | €5 | €5.00 |
-| 3 months | €12 | €4.00 |
-| 6 months | €20 | €3.33 |
-| **12 months** | **€30** | **€2.50** |
+| 1 month | €1.99 | €1.99 |
+| **12 months** | **€14.99** | **≈ €1.25** |
+
+The annual plan is billed as €14.99 once per year; the monthly equivalent is rounded.
 
 **How to buy:** sign in (or register) at the
 [RMS license shop](https://license.rms-ds.com/dashboard/shop), choose **RMS Switcher** and pay. Your
