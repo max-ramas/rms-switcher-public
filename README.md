@@ -79,6 +79,21 @@ does all of it, and does it quietly.
 - **Fully usable from the first minute.** Every Mac gets a free 14-day trial with all features and
   no credit card.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/multilingual-input.webp" width="49%" alt="Floating multilingual input: the Turkish line tesekkur ederim typed on a plain Latin keyboard becomes teşekkür ederim">
+  <img src="docs/images/calculator.webp" width="49%" alt="Command bar in calculator mode: 126*6540 gives 824040 with a Copy button">
+</p>
+<p align="center">
+  <img src="docs/images/currency.webp" width="49%" alt="Currency conversion in the command bar: 123 USD in euro, pound, ruble, lari, lira and dram">
+  <img src="docs/images/dictionary.webp" width="49%" alt="Exceptions dictionary: words the layout switcher must never convert, per language">
+</p>
+<p align="center">
+  <img src="docs/images/autocorrect.webp" width="49%" alt="Control over macOS autocorrect: system, forced on or forced off, with per-app exceptions">
+  <img src="docs/images/settings.webp" width="49%" alt="Settings: clipboard history retention, database size and screenshot options">
+</p>
+
 ## Features
 
 ### Everything at a glance
@@ -101,6 +116,7 @@ does all of it, and does it quietly.
 | **AI assistant** | Ask AI from the command bar (cloud, local model or Siri) |
 | **Launcher** | Apps, files and recents from one command bar |
 | **Calculator and currency converter** | Expressions, units and live exchange rates |
+| **Cmd+X moves files in Finder** | Optional. ⌘X marks files as cut, ⌘V in another folder moves them, like on Windows and Linux |
 | **Process manager** | See CPU usage and quit stuck apps |
 | **Caffeinate** | Keep-awake toggle in the tray |
 | **Tray organizer** | Hides menu-bar clutter behind a divider (made for notch Macs) |
@@ -281,6 +297,9 @@ force off* modes.
 - The **context analyzer** looks at the neighbouring words: an English word in the middle of a Russian
   phrase does not drag the rest of the sentence along.
 - Your own [exceptions dictionary](#exceptions-dictionary) sits on top of all of this.
+
+### Cmd+X moves files in Finder
+Finder has no Cut for files: moving takes ⌘C and then ⌥⌘V. Turn on **Cmd+X moves files in Finder** (tray menu or Settings, off by default) and it works like Windows and Linux: ⌘X marks the selected files as cut, and ⌘V in another folder moves them. Any other copy, a changed clipboard or `Esc` cancels the cut and ⌘V copies again. Text fields in Finder (rename, search) and other apps are not touched.
 
 ### Menu bar, power and quiet
 A **tray organizer** that hides menu-bar clutter behind a divider, a **quiet mode** (no sounds, no
