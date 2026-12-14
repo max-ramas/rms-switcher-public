@@ -158,7 +158,7 @@ does all of it, and does it quietly.
 
 ### Change case of the selected text
 For anyone who works with text: **camelCase, snake_case, kebab-case, UPPERCASE, lowercase and Title Case** for the
-selection in any app, from the tray menu (**Services → Case**) or from your own hotkeys. No shortcut is set by
+selection in any app, from the tray menu (**Текст → Регистр**) or from your own hotkeys. No shortcut is set by
 default; record one per case in **Settings → Hotkeys** (it needs `⌘`, `⌃` or `⌥`) and clear it with the cross.
 
 ### Layout keys: Fn / 🌐 and Caps Lock
@@ -309,7 +309,7 @@ launch at login, and a choice of **17 interface languages**: English, Russian, S
 ### Your data
 - Retention and size limits for the clipboard history, a custom folder for screenshots,
   JSON **export** of history and snippets, and **import** from other clipboard managers.
-- A live counter in the tray: characters typed, corrections made, and AI usage with its cost in USD.
+- Statistics show characters typed, corrections and AI usage. USD spending is an estimate for models with known prices. Requests without pricing are excluded from the cost estimate.
 
 ## Default hotkeys
 
@@ -349,6 +349,7 @@ keyboard layout. For other apps' shortcuts on a non-Latin layout, see
 - Once a day (and after an update) the app tells the license server that an install exists: an
   anonymous device hash, the app version and the update channel. Nothing about your text, files or
   clipboard is sent, and the license key itself never leaves your Mac.
+- The currency converter fetches USD exchange rates from [open.er-api.com](https://open.er-api.com/v6/latest/USD) every 12 hours by default. You can change the interval or switch to manual updates.
 - AI features contact the provider you choose, with your own key, and only when you use them.
 - The diagnostic log in macOS Console (subsystem `com.rms.switcher`) holds numbers and app names only,
   never the text you type.
