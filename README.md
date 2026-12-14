@@ -228,6 +228,7 @@ model.
 ### File Tray
 A temporary shelf for files: collect them in one place, then sort them into folders and apps.
 
+- **Press Shift while dragging files** to open File Tray under the pointer. Release the mouse button to drop the files into the tray.
 - **Open it** by dragging a file to the top edge of the screen (under the notch by default; left or
   right if you prefer), by resting the pointer there (when the tray holds files), with `⌃⌥F`, or from
   the tray menu. A tray opened by a drag closes by itself when the pointer leaves it.
