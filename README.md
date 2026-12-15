@@ -177,6 +177,9 @@ work on any layout** (off by default), while `⌘` or `⌃` is held the key's ch
 Latin one, so `⌘C`, `⌘V`, `⌘Z` and the rest work whatever layout is active. Ordinary typing is not
 touched. For anyone who works in non-English layouts this removes a daily annoyance.
 
+Layout-independent shortcuts also work in excluded apps. Switcher yields standard editing commands
+and matching menu shortcuts while keeping unrelated shortcuts available. Hidden commands may go undetected.
+
 ### Exceptions dictionary
 The **Dictionary** tab keeps the words the switcher must never convert.
 
@@ -198,13 +201,21 @@ A fast launcher in the Spotlight/Raycast style, without a heavy index of its own
   refreshed exchange rates;
 - **Ask AI** (`⌘⇧A`) with a local model, a cloud provider or Siri.
 
-### Clipboard manager — `⌘⇧C`
+### Clipboard manager — `⌃⌘C`
 - Searchable history of text, images and copied files (files are stored as paths), with thumbnails
   and `⌘1`–`⌘9` quick paste.
 - **Text is encrypted** (AES-GCM) with a key kept in your Keychain; images stay on your Mac.
-- Pinned items, **snippets**, plain-text paste (`⌘⌥V`), Quick Look, and an **editor** for text
+- Pinned items, **snippets**, plain-text paste (`⌃⌘V`), Quick Look, and an **editor** for text
   entries (`⌘E`).
 - Imports history from other clipboard managers.
+- The clipboard pair uses physical C and V on any layout. **Reset to defaults** in Settings restores
+  just these two shortcuts. Updating preserves custom bindings.
+- **Remove tracking from URLs** is enabled by default for plain-text paste. For a single HTTP or HTTPS
+  link it removes tags such as `utm_*`, `fbclid`, `ref` and highlights like `#:~:text=…`. Video IDs,
+  page numbers and ordinary anchors stay intact. Mixed text, the clipboard and history stay unchanged.
+- Enable **Search text in new screenshots** in screenshot settings to find images alongside text.
+  Local OCR encrypts recognized text and shares work with manual requests. After redaction, replace
+  the original to remove its search result or save a copy to keep the original searchable.
 
 ### Screenshots with an editor and OCR
 - Area (`⌘⇧2`), full screen (`⌘⇧1`), window (`⌘⇧0`), delayed (`⌘⇧9`) and **scrolling** (`⌘⇧8`)
@@ -228,6 +239,7 @@ model.
 ### File Tray
 A temporary shelf for files: collect them in one place, then sort them into folders and apps.
 
+- File Tray ignores internal object drags and stays closed during drags in excluded apps.
 - **Press Shift while dragging files** to open File Tray under the pointer. Release the mouse button to drop the files into the tray.
 - **Open it** by dragging a file to the top edge of the screen (under the notch by default; left or
   right if you prefer), by resting the pointer there (when the tray holds files), with `⌃⌥F`, or from
@@ -321,8 +333,8 @@ keyboard layout. For other apps' shortcuts on a non-Latin layout, see
 | Action | Hotkey |
 | --- | --- |
 | Command bar | `⌥ Space` |
-| Clipboard history | `⌘⇧C` |
-| Plain-text paste | `⌘⌥V` |
+| Clipboard history | `⌃⌘C` |
+| Plain-text paste | `⌃⌘V` |
 | Floating multilingual input | `⌘⇧Space` |
 | Polish selection / translate selection | `⌘⇧E` / `⌘⌥T` |
 | Ask AI / Process killer / Calculator | `⌘⇧A` / `⌘⇧P` / `⌃⌥=` |
