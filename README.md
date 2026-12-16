@@ -93,6 +93,9 @@ does all of it, and does it quietly.
   <img src="docs/images/autocorrect.webp" width="49%" alt="Control over macOS autocorrect: system, forced on or forced off, with per-app exceptions">
   <img src="docs/images/settings.webp" width="49%" alt="Settings: clipboard history retention, database size and screenshot options">
 </p>
+<p align="center">
+  <img src="docs/images/audiolab.webp" width="60%" alt="AudioLab window: a ten-band equalizer and a separate volume for every app">
+</p>
 
 ## Features
 
