@@ -6,8 +6,8 @@
 
 Fixes text typed in the wrong keyboard layout as you type (short words, prepositions and punctuation
 included), keeps ⌘C and ⌘V working on any layout, and puts a command bar, a clipboard manager,
-screenshots with OCR, a multilingual input field, a file tray and an optional local password manager
-one keystroke away. The interface speaks 17 languages.
+screenshots with OCR, a multilingual input field, a file tray, an equalizer with per-app volume and an
+optional local password manager one keystroke away. The interface speaks 17 languages.
 
 [![Release](https://img.shields.io/github/v/release/max-ramas/rms-switcher-public?color=blue)](https://github.com/max-ramas/rms-switcher-public/releases/latest)
 ![Downloads](https://img.shields.io/github/downloads/max-ramas/rms-switcher-public/total)
@@ -109,6 +109,8 @@ does all of it, and does it quietly.
 | **Snippets** | Short triggers that expand into your text, with variables |
 | **Password manager** | Optional. Logins stay in your Mac's Keychain; a browser extension saves and fills them |
 | **File Tray** | A drop shelf for files at the top edge of the screen |
+| **AudioLab equalizer** | Ten-band system equalizer with a profile for every output device (macOS 14.2+) |
+| **App volume** | A separate volume and mute for every app that is playing, Safari included (macOS 14.2+) |
 | **Mouse wheel inversion** | Reverse a classic mouse wheel without touching the trackpad |
 | **17 interface languages** | English, Russian, Spanish, French, Italian, German and ten more |
 | **Multilingual input** | Floating field with transliteration for 16 languages |
@@ -148,8 +150,8 @@ does all of it, and does it quietly.
 - **More languages by key map and dictionaries:** Georgian, Armenian, Turkish, Hebrew and Arabic.
 - **Knows when to stay out:** password and secure fields, ALL-CAPS, camelCase, names, a built-in
   list of 300+ developer terms, e-mail addresses, short English words with punctuation (`cab.`,
-  `web.`), and apps you add to a blacklist (remote desktop and virtual-machine apps are excluded
-  by default).
+  `web.`), and apps you add to a blacklist: pick the `.app` itself or type its Bundle ID (remote
+  desktop and virtual-machine apps are excluded by default).
 - **Steps aside under load.** When the Mac is busy (the processor above 90% for two seconds, or the
   system answering late), automatic correction pauses instead of editing text late and corrupting
   it, tells you so, and resumes by itself when the load drops. Double Shift keeps working.
@@ -158,7 +160,7 @@ does all of it, and does it quietly.
 
 ### Change case of the selected text
 For anyone who works with text: **camelCase, snake_case, kebab-case, UPPERCASE, lowercase and Title Case** for the
-selection in any app, from the tray menu (**Текст → Регистр**) or from your own hotkeys. No shortcut is set by
+selection in any app, from the tray menu (**Text → Case**) or from your own hotkeys. No shortcut is set by
 default; record one per case in **Settings → Hotkeys** (it needs `⌘`, `⌃` or `⌥`) and clear it with the cross.
 
 ### Layout keys: Fn / 🌐 and Caps Lock
@@ -211,7 +213,7 @@ A fast launcher in the Spotlight/Raycast style, without a heavy index of its own
 - The clipboard pair uses physical C and V on any layout. **Reset to defaults** in Settings restores
   just these two shortcuts. Updating preserves custom bindings.
 - **Remove tracking from URLs** is enabled by default for plain-text paste. For a single HTTP or HTTPS
-  link it removes tags such as `utm_*`, `fbclid`, `ref` and highlights like `#:~:text=…`. Video IDs,
+  link it removes tags such as `utm_*`, `fbclid`, `gclid`, `si` and highlights like `#:~:text=…`. Video IDs,
   page numbers and ordinary anchors stay intact. Mixed text, the clipboard and history stay unchanged.
 - Enable **Search text in new screenshots** in screenshot settings to find images alongside text.
   Local OCR encrypts recognized text and shares work with manual requests. After redaction, replace
@@ -223,6 +225,7 @@ A fast launcher in the Spotlight/Raycast style, without a heavy index of its own
 - **Editor:** arrows, shapes, text, rulers and **irreversible redaction** (pixelation plus blur,
   not a see-through black box); every element stays selectable and editable. `Enter` applies a crop
   frame, `⌘Z` / `⌘⇧Z` undo and redo every step, crops included.
+- **Select text** right on the screenshot, as in Preview, and copy it with `⌘C`.
 - **OCR** of any screenshot, with QR-code and barcode detection.
 
 ### Floating multilingual input — `⌘⇧Space`
@@ -231,10 +234,17 @@ Serbian, Montenegrin, Lithuanian, Latvian, Estonian, Romanian, Moldovan, Russian
 Georgian, Armenian, Hebrew, Arabic, English) with diacritics restored — handy when an app has no
 proper input method.
 
+- **Georgian** follows the macOS Georgian-QWERTY layout letter by letter (`q` ქ, `y` ყ), with `sh`,
+  `ch`, `ts` and the other digraphs; `k`, `t`, `p` typed for ქ, თ, ფ are corrected by a word list
+  (`qobuletshi var` → ქობულეთში ვარ).
+- **Hebrew and Arabic** type what the macOS QWERTY layouts type, Shift included; Hebrew final forms
+  are set automatically, Arabic gets its own comma, semicolon and question mark.
+
 ### AI helpers — optional
-Polish a selection (`⌘⇧E`) or translate it (`⌘⌥T`) with OpenAI, Claude, Gemini, DeepL or a local
-Ollama / LM Studio model. Nothing is sent until you add your own key or point the app at a local
-model.
+Polish a selection (`⌘⇧E`) or translate it (`⌘⌥T`) with OpenAI, Claude, Gemini, Qwen, DeepSeek,
+xAI, Mistral, Groq, OpenRouter, OpenCode Console, any OpenAI-compatible server, DeepL (translation)
+or a local Ollama / LM Studio model. Model lists come from the provider; you can also type a model ID.
+Nothing is sent until you add your own key or point the app at a local model.
 
 ### File Tray
 A temporary shelf for files: collect them in one place, then sort them into folders and apps.
@@ -254,6 +264,23 @@ A temporary shelf for files: collect them in one place, then sort them into fold
   and aliases stay so you can place them in the next folder too.
 - Right-click for **Open, Show in Finder, Copy paths, Select all, Remove from tray**; double-click
   opens the item. The tray never takes keyboard focus, so selection is by mouse.
+
+### AudioLab: equalizer and app volume
+Open **AudioLab** from the tray menu (macOS 14.2 or newer). Both parts are off until you turn them on.
+
+- **Equalizer:** ten bands from 31 Hz to 16 kHz (±12 dB), preamp, peak limiting and smooth curve
+  changes. Profiles Flat, Music, Bass, Voice, Warm or your own; every output device remembers its
+  own. You can also switch the system output from the same window. Mono and low-rate outputs
+  (24 kHz and below) are bypassed unless you allow processing.
+- **App volume:** turn on the **Mixer** to get a volume slider and mute for every app that is playing,
+  Safari included; paused apps stay in the list. Click the percentage to return to 100%. Up to 32
+  apps; needs a stereo output above 24 kHz.
+- **Stays on:** moving a slider does not restart the audio, and your settings survive sleep and a
+  change of output device.
+- **Local:** macOS asks for permission to capture system audio. Sound is processed on your Mac, never
+  recorded or sent anywhere, and no audio driver is installed.
+
+Apps that route sound to an output on their own may bypass the equalizer.
 
 ### Snippets and text expansion
 Type a short trigger in any app and it is replaced on the fly: `@@` becomes your e-mail address,
@@ -304,7 +331,7 @@ force off* modes.
 
 ### Languages and dictionaries
 - Besides the macOS system dictionaries (English, Russian, Ukrainian, Turkish, Hebrew, Arabic), the
-  app downloads **dictionary packs** by itself from rms-ds.com: Russian (15,000 words), Ukrainian
+  app downloads **dictionary packs** by itself from the RMS update server: Russian (15,000 words), Ukrainian
   (12,000), Georgian (10,000), Turkish (10,000), Hebrew (8,000), Arabic (8,000) and Armenian (1,236).
   A pack word never switches text on its own; it only confirms what the letter patterns already suggest.
 - The **context analyzer** looks at the neighbouring words: an English word in the middle of a Russian
@@ -364,6 +391,8 @@ keyboard layout. For other apps' shortcuts on a non-Latin layout, see
   clipboard is sent, and the license key itself never leaves your Mac.
 - The currency converter fetches USD exchange rates from [open.er-api.com](https://open.er-api.com/v6/latest/USD) every 12 hours by default. You can change the interval or switch to manual updates.
 - AI features contact the provider you choose, with your own key, and only when you use them.
+- AudioLab processes sound on your Mac only; audio is never saved or sent.
+- Dictionary packs come from the update server; the text you type is not sent with the request.
 - The diagnostic log in macOS Console (subsystem `com.rms.switcher`) holds numbers and app names only,
   never the text you type.
 
@@ -372,7 +401,8 @@ keyboard layout. For other apps' shortcuts on a non-Latin layout, see
 - A Mac with **Apple Silicon** (M1 or newer).
 - **macOS 14 Sonoma** or newer.
 - Permissions, requested when needed: **Accessibility** (layout switching and text replacement),
-  **Screen Recording** (screenshots and OCR); optional: Full Disk Access (importing another clipboard
+  **Screen Recording** (screenshots and OCR); optional: system audio recording (AudioLab only, macOS
+  14.2+), Full Disk Access (importing another clipboard
   manager), Contacts and Notes (only when you press the matching button).
 
 ## Install
